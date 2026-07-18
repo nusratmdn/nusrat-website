@@ -31,14 +31,7 @@ export default function AnimatedName() {
               ease: "easeInOut",
             }}
 
-            className="
-              pointer-events-none
-              absolute
-              inset-y-0
-              z-30
-              w-16
-              overflow-hidden
-            "
+            className="pointer-events-none absolute inset-y-0 z-30 w-16 overflow-hidden"
           >
             {/* Outer Glow */}
 
