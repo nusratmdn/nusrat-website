@@ -8,7 +8,7 @@ export default function Hero() {
       <div className="max-w-5xl text-center space-y-2">
 
         <p className="mb-6 text-sm uppercase tracking-[0.55em] text-cyan-300">
-          AI • Robotics • Education
+          Innovation • AI • Robotics
         </p>
 
         <AnimatedName />

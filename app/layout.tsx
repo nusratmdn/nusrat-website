@@ -15,6 +15,35 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: "Nusrat Mohiuddin",
   description: "Building the Future with AI & Robotics",
+
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+  },
+
+  openGraph: {
+    title: "Nusrat Mohiuddin",
+    description: "Building the Future with AI & Robotics",
+    url: "https://nusratmdn.netlify.app",
+    siteName: "Nusrat Mohiuddin",
+    images: [
+      {
+        url: "/icon.png",
+        width: 1254,
+        height: 1254,
+        alt: "Nusrat Mohiuddin Logo",
+      },
+    ],
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Nusrat Mohiuddin",
+    description: "Building the Future with AI & Robotics",
+    images: ["/icon.png"],
+  },
 };
 
 export default function RootLayout({

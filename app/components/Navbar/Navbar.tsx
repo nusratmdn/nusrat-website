@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Navbar() {
   return (
@@ -13,7 +14,21 @@ export default function Navbar() {
           href="/"
           className="text-lg font-semibold tracking-wide hover:text-cyan-300 transition"
         >
-          Nusrat Mohiuddin
+          <div className="flex items-center gap-3">
+
+  <Image
+    src="/icon.png"
+    alt="Logo"
+    width={34}
+    height={34}
+    priority
+  />
+
+  <span className="font-bold text-white">
+    Nusrat Mohiuddin
+  </span>
+
+</div>
         </Link>
 
         {/* Navigation */}
