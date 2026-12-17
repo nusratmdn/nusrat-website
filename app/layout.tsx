@@ -1,6 +1,10 @@
+
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+
+import Cursor from "./components/Cursor/Cursor";
+import Navbar from "./components/Navbar/Navbar";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -13,6 +17,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://nusratmdn.netlify.app"),
   title: "Nusrat Mohiuddin",
   description: "Building the Future with AI & Robotics",
 
@@ -52,8 +57,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={`${inter.variable} ${spaceGrotesk.variable}`}>
+        <Cursor />
+        <Navbar />
         {children}
       </body>
     </html>
