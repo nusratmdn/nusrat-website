@@ -1,0 +1,28 @@
+PORTFOLIO IMAGE GUIDE
+
+CURRENTLY INCLUDED (already supplied in the original portfolio ZIP)
+- public/images/projects/artilink.jpeg — ArtiLink group / robot photograph. Used ONLY on the ArtiLink project page.
+- public/images/projects/iris.png — IRIS logo. Used on the IRIS project page.
+- public/images/projects/theres-no-planet-b.jpg — project logo. Used on that project page.
+- public/images/hero1.png — portfolio logo asset; not used as a homepage slideshow photo.
+- public/images/hero2.jpg, hero3.jpg, hero4.jpg — personal portrait images; intentionally not used for now.
+
+ACHIEVEMENTS
+Folder: public/images/achievements/
+- wro-robotics.<extension> — add an actual WRO photo when ready.
+- bic-lpu-2026.<extension> — add an actual BIC LPU photo when ready.
+No achievement photo is currently supplied. The page shows neutral photo placeholders.
+
+PROJECTS
+Folder: public/images/projects/
+- artilink.<extension>
+- iris.<extension>
+- theres-no-planet-b.<extension>
+
+FORMAT HANDLING
+The site matches by filename, ignoring the extension. Supported browser-renderable formats: AVIF, BMP, GIF, ICO, JFIF, JPEG, JPG, PNG, SVG and WebP. The browser displays the file directly; animated GIFs remain animated. HEIC/HEIF and TIFF are not included because browser support is inconsistent.
+
+Do not keep multiple files with the same base filename in one folder. If duplicates exist, the first alphabetical match is selected.
+
+HOMEPAGE
+Homepage slideshow images are intentionally postponed. The current homepage uses the animated name and CSS-based JARVIS-inspired background, not the personal portraits.

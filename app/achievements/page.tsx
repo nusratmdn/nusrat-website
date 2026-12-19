@@ -1,8 +1,6 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { getPublicImage } from "@/app/lib/public-image";
 
 const achievements = [
   {
@@ -12,9 +10,8 @@ const achievements = [
     category: "ROBOTICS",
     description:
       "A national-level result in the World Robot Olympiad, following hands-on preparation and robotics development.",
-    image: "/images/achievements/wro-robotics.png",
-    alt: "Illustrative robotics competition scene with a compact competition robot",
-    note: "ROBOTICS COMPETITION VISUAL",
+    imageName: "wro-robotics",
+    alt: "World Robot Olympiad achievement photograph",
   },
   {
     number: "02",
@@ -23,9 +20,8 @@ const achievements = [
     category: "INNOVATION",
     description:
       "ArtiLink was shortlisted for the BIC LPU 2026 finale, recognising the healthcare-assistance concept combining wearable technology and robotics.",
-    image: "/images/projects/artilink.jpeg",
-    alt: "ArtiLink healthcare innovation project",
-    note: "ARTILINK PROJECT IMAGE",
+    imageName: "bic-lpu-2026",
+    alt: "BIC LPU 2026 event or ArtiLink presentation photograph",
   },
 ];
 
@@ -51,54 +47,66 @@ export default function AchievementsPage() {
         </section>
 
         <div className="space-y-16">
-          {achievements.map((item, index) => (
-            <motion.article
-              key={item.number}
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.18 }}
-              transition={{ duration: 0.65, delay: index * 0.08 }}
-              className="grid gap-7 border-t border-white/15 pt-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12"
-            >
-              <div className="relative min-h-[230px] overflow-hidden bg-[#09121a] sm:min-h-[330px]">
-                <Image
-                  src={item.image}
-                  alt={item.alt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition duration-700 hover:scale-[1.025]"
-                  priority={index === 0}
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070A]/70 via-transparent to-transparent" />
-                <span className="absolute bottom-4 left-5 font-mono text-[8px] tracking-[0.2em] text-white/65">
-                  {item.note}
-                </span>
-                <span className="absolute right-4 top-4 border border-white/20 bg-black/30 px-3 py-1.5 font-mono text-[9px] tracking-widest text-white/80 backdrop-blur">
-                  {item.number} / 02
-                </span>
-              </div>
+          {achievements.map((item, index) => {
+            const image = getPublicImage("achievements", item.imageName);
 
-              <div className="flex flex-col justify-center py-2">
-                <p className="font-mono text-[9px] tracking-[0.25em] text-cyan-300">
-                  {item.category}
-                </p>
-                <h2 className="mt-5 text-3xl font-medium tracking-tight sm:text-4xl">
-                  {item.title}
-                </h2>
-                <p className="mt-5 max-w-xl text-sm leading-8 text-slate-400">
-                  {item.description}
-                </p>
-                <div className="mt-9 border-l border-cyan-300/50 pl-5">
-                  <p className="font-mono text-[9px] tracking-[0.2em] text-slate-500">
-                    RECOGNITION
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-cyan-200">
-                    {item.result}
-                  </p>
+            return (
+              <article
+                key={item.number}
+                className="grid gap-7 border-t border-white/15 pt-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12"
+              >
+                <div className="relative min-h-[230px] overflow-hidden bg-[#09121a] sm:min-h-[330px]">
+                  {image ? (
+                    <Image
+                      src={image}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover transition duration-700 hover:scale-[1.025]"
+                      priority={index === 0}
+                      unoptimized
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 border border-dashed border-white/15 bg-[radial-gradient(ellipse_at_center,rgba(0,245,255,0.08),transparent_65%)] px-6 text-center">
+                      <span className="font-mono text-[10px] tracking-[0.25em] text-cyan-300/80">
+                        IMAGE AWAITING UPLOAD
+                      </span>
+                      <span className="font-mono text-xs text-slate-500">
+                        {item.imageName}.[jpg / png / webp / avif]
+                      </span>
+                    </div>
+                  )}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#05070A]/70 via-transparent to-transparent" />
+                  <span className="absolute bottom-4 left-5 font-mono text-[8px] tracking-[0.2em] text-white/65">
+                    {image ? "ORIGINAL ACHIEVEMENT IMAGE" : "PHOTO SLOT"}
+                  </span>
+                  <span className="absolute right-4 top-4 border border-white/20 bg-black/30 px-3 py-1.5 font-mono text-[9px] tracking-widest text-white/80 backdrop-blur">
+                    {item.number} / 02
+                  </span>
                 </div>
-              </div>
-            </motion.article>
-          ))}
+
+                <div className="flex flex-col justify-center py-2">
+                  <p className="font-mono text-[9px] tracking-[0.25em] text-cyan-300">
+                    {item.category}
+                  </p>
+                  <h2 className="mt-5 text-3xl font-medium tracking-tight sm:text-4xl">
+                    {item.title}
+                  </h2>
+                  <p className="mt-5 max-w-xl text-sm leading-8 text-slate-400">
+                    {item.description}
+                  </p>
+                  <div className="mt-9 border-l border-cyan-300/50 pl-5">
+                    <p className="font-mono text-[9px] tracking-[0.2em] text-slate-500">
+                      RECOGNITION
+                    </p>
+                    <p className="mt-2 text-sm leading-6 text-cyan-200">
+                      {item.result}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
         <div className="mt-20 flex flex-col justify-between gap-5 border-t border-white/10 pt-6 sm:flex-row sm:items-center">

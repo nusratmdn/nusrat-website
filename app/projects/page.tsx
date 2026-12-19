@@ -1,4 +1,5 @@
-
+import { getPublicImage } from "@/app/lib/public-image";
+import Image from "next/image";
 import Link from "next/link";
 
 const projects = [
@@ -9,7 +10,7 @@ const projects = [
     type: "INNOVATION",
     description:
       "A healthcare-assistance ecosystem shortlisted for the BIC LPU 2026 finale.",
-    image: "/images/projects/artilink.jpeg",
+    imageName: "artilink",
     status: "SHORTLISTED",
   },
   {
@@ -19,7 +20,7 @@ const projects = [
     type: "TECHNOLOGY",
     description:
       "Exploring identity systems that look beyond traditional passwords and PINs.",
-    image: "/images/projects/iris.png",
+    imageName: "iris",
     status: "IN DEVELOPMENT",
   },
   {
@@ -29,7 +30,7 @@ const projects = [
     type: "ENVIRONMENT",
     description:
       "An early-stage initiative focused on environmental protection.",
-    image: "/images/projects/theres-no-planet-b.jpg",
+    imageName: "theres-no-planet-b",
     status: "EARLY STAGE",
   },
 ];
@@ -62,7 +63,10 @@ export default function ProjectsPage() {
         </div>
 
         <div className="border-t border-white/15">
-          {projects.map((project) => (
+          {projects.map((project) => {
+            const image = getPublicImage("projects", project.imageName);
+
+            return (
             <Link
               key={project.slug}
               href={`/projects/${project.slug}`}
@@ -73,11 +77,20 @@ export default function ProjectsPage() {
               </span>
 
               <div className="relative h-28 overflow-hidden bg-[#0a1118] sm:h-24">
-                <img
-                  src={project.image}
-                  alt={`${project.name} project`}
-                  className="h-full w-full object-cover opacity-65 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
-                />
+                {image ? (
+                  <Image
+                    src={image}
+                    alt={`${project.name} project`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 150px"
+                    unoptimized
+                    className="object-cover opacity-65 transition duration-700 group-hover:scale-105 group-hover:opacity-100"
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center font-mono text-[9px] tracking-widest text-slate-500">
+                    IMAGE NOT ADDED
+                  </div>
+                )}
                 <div className="absolute inset-0 border border-white/10" />
               </div>
 
@@ -103,7 +116,8 @@ export default function ProjectsPage() {
                 </span>
               </span>
             </Link>
-          ))}
+            );
+          })}
         </div>
 
         <div className="mt-8 flex justify-between font-mono text-[9px] tracking-[0.2em] text-slate-600">

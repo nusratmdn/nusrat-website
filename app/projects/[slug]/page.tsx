@@ -1,4 +1,5 @@
-
+import { getPublicImage } from "@/app/lib/public-image";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -19,7 +20,7 @@ const projectData = {
       "AI-assisted healthcare support",
       "Medicine reminders and delivery",
     ],
-    image: "/images/projects/artilink.jpeg",
+    imageName: "artilink",
     imageAlt: "ArtiLink healthcare innovation project",
   },
 
@@ -39,7 +40,7 @@ const projectData = {
       "Risk-aware systems",
       "Web application development",
     ],
-    image: "/images/projects/iris.png",
+    imageName: "iris",
     imageAlt: "IRIS identity technology project",
   },
 
@@ -59,7 +60,7 @@ const projectData = {
       "Ecosystem protection",
       "Technology for sustainability",
     ],
-    image: "/images/projects/theres-no-planet-b.jpg",
+    imageName: "theres-no-planet-b",
     imageAlt: "There's No Planet B environmental initiative",
   },
 };
@@ -78,6 +79,7 @@ export default async function ProjectDetailPage({
   }
 
   const project = projectData[slug as ProjectSlug];
+  const projectImage = getPublicImage("projects", project.imageName);
 
   return (
     <main className="min-h-screen overflow-hidden bg-[#05070A] px-6 pb-28 pt-36 text-white sm:px-10 lg:px-20">
@@ -125,11 +127,22 @@ export default async function ProjectDetailPage({
         <section className="relative overflow-hidden border border-white/10 bg-[#080E14]">
           <div className="absolute left-0 top-0 z-10 h-px w-1/3 bg-cyan-300/70" />
 
-          <img
-            src={project.image}
-            alt={project.imageAlt}
-            className="max-h-[560px] min-h-[240px] w-full object-cover"
-          />
+          {projectImage ? (
+            <div className="relative min-h-[240px] w-full">
+              <Image
+                src={projectImage}
+                alt={project.imageAlt}
+                width={1600}
+                height={900}
+                unoptimized
+                className="max-h-[560px] min-h-[240px] w-full object-cover"
+              />
+            </div>
+          ) : (
+            <div className="flex min-h-[240px] items-center justify-center font-mono text-[10px] tracking-widest text-slate-500">
+              PROJECT IMAGE NOT ADDED
+            </div>
+          )}
 
           <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#05070A]/50 to-transparent" />
         </section>
