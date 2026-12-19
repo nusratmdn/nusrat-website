@@ -2,47 +2,69 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-const projectData: Record<
-  string,
-  {
-    name: string;
-    category: string;
-    status: string;
-    description: string;
-    overview: string;
-    image: string;
-  }
-> = {
+const projectData = {
   artilink: {
     name: "ArtiLink",
-    category: "INNOVATION",
-    status: "SHORTLISTED",
+    category: "HEALTHCARE INNOVATION",
+    status: "SHORTLISTED — BIC LPU 2026",
+    number: "01",
+    tagline: "Technology designed around care.",
     description:
-      "An innovation project shortlisted for the BIC LPU 2026 finale.",
+      "A healthcare-assistance ecosystem combining wearable technology, robotics and artificial intelligence.",
     overview:
-      "ArtiLink is a dual medical-assistance platform designed for ppl who need 24/7 care. Artilink is not just one thing, but an ecosystem consisting of a smart health-monitoring bracelet, a medical assistant patient-following companion robot, an ai that can assist in many tasks related to healthcare, n we're stil adding more.\nThis project has won many accolades & we have represented our school & country at various competitions.",
+      "ArtiLink is a dual medical-assistance platform designed to support people who need continuous care. It brings together a smart health-monitoring bracelet, a patient-following medical companion robot and an AI assistant. The aim is to create a connected ecosystem that can support patients and assist caregivers.",
+    focus: [
+      "Wearable health monitoring",
+      "Robotic patient assistance",
+      "AI-assisted healthcare support",
+      "Medicine reminders and delivery",
+    ],
     image: "/images/projects/artilink.jpeg",
+    imageAlt: "ArtiLink healthcare innovation project",
   },
+
   iris: {
     name: "IRIS",
-    category: "TECHNOLOGY",
-    status: "PROJECT",
-    description: "A technology project in my portfolio.",
+    category: "IDENTITY TECHNOLOGY",
+    status: "IN DEVELOPMENT",
+    number: "02",
+    tagline: "Identity beyond passwords.",
+    description:
+      "An exploration of identity systems that focus on who a person is, rather than what they remember.",
     overview:
-      "IRIS is a platform that gives u an identity based on who u r, n not the password/pin u remember.",
+      "IRIS stands for Intelligent Risk Identity System. The concept explores a different approach to digital identity: instead of relying only on passwords or PINs, it aims to establish identity through characteristics associated with the individual. The project explores how identity and risk assessment could be approached through technology.",
+    focus: [
+      "Digital identity",
+      "Identity verification concepts",
+      "Risk-aware systems",
+      "Web application development",
+    ],
     image: "/images/projects/iris.png",
+    imageAlt: "IRIS identity technology project",
   },
+
   "theres-no-planet-b": {
     name: "THERE'S NO PLANET B",
     category: "ENVIRONMENT",
     status: "EARLY STAGE",
+    number: "03",
+    tagline: "There is no replacement for our planet.",
     description:
-      "An environmental initiative focused on protecting our planet through tech.",
+      "An early-stage initiative exploring ways technology and collective action can contribute to environmental protection.",
     overview:
-      "THERE'S NO PLANET B is an early-stage initiative focused on reducing carbon footprints and protecting ecosystems. I am interested in connecting with people who care about the environment and want to contribute ideas to this cause.",
+      "THERE'S NO PLANET B is an environmental initiative focused on reducing carbon footprints and protecting ecosystems. It is an idea in its early stages, with an interest in bringing together people who care about environmental challenges and want to contribute meaningful ideas.",
+    focus: [
+      "Environmental awareness",
+      "Reducing carbon footprints",
+      "Ecosystem protection",
+      "Technology for sustainability",
+    ],
     image: "/images/projects/theres-no-planet-b.jpg",
+    imageAlt: "There's No Planet B environmental initiative",
   },
 };
+
+type ProjectSlug = keyof typeof projectData;
 
 export default async function ProjectDetailPage({
   params,
@@ -50,56 +72,144 @@ export default async function ProjectDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = projectData[slug];
 
-  if (!project) notFound();
+  if (!(slug in projectData)) {
+    notFound();
+  }
+
+  const project = projectData[slug as ProjectSlug];
 
   return (
-    <main className="min-h-screen bg-[#05070a] px-6 pb-24 pt-32 text-white sm:px-10 lg:px-20">
-      <article className="mx-auto max-w-4xl">
+    <main className="min-h-screen overflow-hidden bg-[#05070A] px-6 pb-28 pt-36 text-white sm:px-10 lg:px-20">
+      <article className="mx-auto max-w-6xl">
         <Link
           href="/projects"
-          className="font-mono text-xs tracking-widest text-cyan-400 transition hover:text-white"
+          className="inline-flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-slate-500 transition hover:text-cyan-300"
         >
-          ← BACK TO PROJECTS
+          <span>←</span>
+          ALL PROJECTS
         </Link>
 
-        <p className="mb-5 mt-14 font-mono text-xs tracking-[0.3em] text-cyan-400">
-          PROJECT FILE / {project.category}
-        </p>
-
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">
-          {project.name}<span className="text-cyan-400">.</span>
-        </h1>
-
-        <p className="mt-5 font-mono text-xs tracking-widest text-slate-500">
-          STATUS: {project.status}
-        </p>
-
-        <div className="mt-12 overflow-hidden rounded-lg border border-white/10 bg-[#0b141c]">
-          <img
-            src={project.image}
-            alt={`${project.name} project`}
-            className="max-h-[420px] w-full object-cover opacity-80"
-          />
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+          <p className="font-mono text-[10px] tracking-[0.25em] text-cyan-300">
+            PROJECT DOSSIER / {project.number}
+          </p>
+          <p className="font-mono text-[9px] tracking-widest text-slate-500">
+            {project.category}
+          </p>
         </div>
 
-        <section className="mt-12 max-w-3xl">
-          <p className="font-mono text-xs tracking-[0.25em] text-cyan-400">
-            OVERVIEW
+        <section className="relative py-14 sm:py-20">
+          <div className="absolute right-0 top-10 h-64 w-64 rounded-full bg-cyan-400/[0.05] blur-[110px]" />
+
+          <div className="relative flex flex-wrap items-center gap-3">
+            <span className="font-mono text-[9px] tracking-[0.2em] text-cyan-300">
+              {project.status}
+            </span>
+          </div>
+
+          <h1 className="relative mt-7 max-w-5xl text-5xl font-medium leading-[1.08] tracking-tight sm:text-7xl">
+            {project.name}
+            <span className="text-cyan-300">.</span>
+          </h1>
+
+          <p className="relative mt-6 text-xl font-light text-slate-300 sm:text-2xl">
+            {project.tagline}
           </p>
-          <p className="mt-5 text-lg leading-9 text-slate-300">
+
+          <p className="relative mt-6 max-w-2xl text-sm leading-8 text-slate-400 sm:text-base">
             {project.description}
-          </p>
-          <p className="mt-6 leading-8 text-slate-400">
-            {project.overview}
           </p>
         </section>
 
-        <div className="mt-16 border-t border-white/10 pt-6">
-          <p className="font-mono text-[10px] tracking-widest text-slate-600">
-            ADDITIONAL PROJECT INFORMATION WILL BE DOCUMENTED HERE.
+        <section className="relative overflow-hidden border border-white/10 bg-[#080E14]">
+          <div className="absolute left-0 top-0 z-10 h-px w-1/3 bg-cyan-300/70" />
+
+          <img
+            src={project.image}
+            alt={project.imageAlt}
+            className="max-h-[560px] min-h-[240px] w-full object-cover"
+          />
+
+          <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#05070A]/50 to-transparent" />
+        </section>
+
+        <section className="mt-20 grid gap-12 border-b border-white/10 pb-16 sm:grid-cols-[180px_1fr] sm:gap-16">
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.25em] text-cyan-300">
+              01 / OVERVIEW
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-medium sm:text-3xl">
+              About the project
+            </h2>
+
+            <p className="mt-7 max-w-3xl text-sm leading-8 text-slate-400 sm:text-base">
+              {project.overview}
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-16 grid gap-12 sm:grid-cols-[180px_1fr] sm:gap-16">
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.25em] text-cyan-300">
+              02 / FOCUS AREAS
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-2xl font-medium sm:text-3xl">
+              Key areas
+            </h2>
+
+            <div className="mt-7">
+              {project.focus.map((item, index) => (
+                <div
+                  key={item}
+                  className="flex items-center justify-between gap-5 border-t border-white/10 py-5"
+                >
+                  <span className="text-sm text-slate-300">
+                    {item}
+                  </span>
+
+                  <span className="font-mono text-[10px] text-slate-600">
+                    0{index + 1}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="mt-20 border-y border-cyan-300/20 py-10 sm:py-12">
+          <p className="font-mono text-[9px] tracking-[0.25em] text-cyan-300">
+            PROJECT STATUS
           </p>
+
+          <p className="mt-4 text-xl font-light text-white sm:text-2xl">
+            {project.status}
+          </p>
+        </section>
+
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-6">
+          <Link
+            href="/projects"
+            className="font-mono text-[10px] tracking-[0.2em] text-slate-400 transition hover:text-cyan-300"
+          >
+            ← RETURN TO PROJECT INDEX
+          </Link>
+
+          <Link
+            href="/contact"
+            className="group inline-flex items-center gap-4 font-mono text-[10px] tracking-[0.2em] text-cyan-300 transition hover:text-white"
+          >
+            DISCUSS A PROJECT
+            <span className="transition-transform group-hover:translate-x-2">
+              →
+            </span>
+          </Link>
         </div>
       </article>
     </main>

@@ -3,7 +3,6 @@ import Link from "next/link";
 
 const records = [
   {
-    id: "REC-001",
     title: "World Robot Olympiad",
     result: "NATIONAL SECOND PLACE",
     category: "ROBOTICS",
@@ -11,7 +10,6 @@ const records = [
       "Recognised at the national level in the World Robot Olympiad.",
   },
   {
-    id: "REC-002",
     title: "BIC LPU 2026",
     result: "SHORTLISTED FOR THE FINALE",
     category: "INNOVATION",
@@ -45,21 +43,16 @@ export default function AchievementsPage() {
         </section>
 
         <section className="border-t border-white/15">
-          <div className="grid grid-cols-[1fr_auto] py-4 font-mono text-[9px] tracking-[0.2em] text-slate-600 sm:grid-cols-[120px_1fr_220px]">
-            <span>REFERENCE</span>
-            <span>RECORD</span>
-            <span className="hidden sm:block sm:text-right">RESULT</span>
+          <div className="grid grid-cols-[1fr_auto] py-4 font-mono text-[9px] tracking-[0.2em] text-slate-600 sm:grid-cols-[1fr_220px]">
+            <span>ACHIEVEMENT</span>
+            <span className="text-right">RESULT</span>
           </div>
 
           {records.map((record) => (
             <article
-              key={record.id}
-              className="grid gap-5 border-t border-white/10 py-8 transition-colors hover:border-cyan-300/40 sm:grid-cols-[120px_1fr_220px] sm:items-center"
+              key={record.title}
+              className="grid gap-5 border-t border-white/10 py-8 transition-colors hover:border-cyan-300/40 sm:grid-cols-[1fr_220px] sm:items-center"
             >
-              <span className="font-mono text-[10px] tracking-widest text-cyan-300">
-                {record.id}
-              </span>
-
               <div>
                 <p className="font-mono text-[9px] tracking-[0.2em] text-slate-600">
                   {record.category}

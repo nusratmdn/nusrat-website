@@ -54,16 +54,28 @@ export default function ContactPage() {
 
             <div className="mt-8">
               <p className="font-mono text-[9px] tracking-[0.25em] text-slate-500">
-                SOCIAL
+                SOCIAL CHANNELS
               </p>
-              <a
-                href="https://www.instagram.com/nusrat_mdn/"
-                target="_blank"
-                rel="noreferrer"
-                className="mt-4 inline-block text-sm text-slate-300 transition hover:text-cyan-300"
-              >
-                Instagram ↗
-              </a>
+
+              <div className="mt-4 flex flex-col items-start gap-4">
+                <a
+                  href="https://www.instagram.com/nusrat_mdn/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm text-slate-300 transition hover:text-cyan-300"
+                >
+                  Instagram ↗
+                </a>
+
+                <a
+                  href="https://www.youtube.com/@nusratmdn"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sm text-slate-300 transition hover:text-cyan-300"
+                >
+                  YouTube ↗
+                </a>
+              </div>
             </div>
           </section>
 
