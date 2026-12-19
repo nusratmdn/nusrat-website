@@ -6,13 +6,13 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-const destinations = [
-  { name: "Home", path: "/", code: "00" },
-  { name: "About", path: "/about", code: "01" },
-  { name: "Projects", path: "/projects", code: "02" },
-  { name: "Achievements", path: "/achievements", code: "03" },
-  { name: "Learn", path: "/learn", code: "04" },
-  { name: "Contact", path: "/contact", code: "05" },
+const links = [
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+  { name: "Projects", path: "/projects" },
+  { name: "Achievements", path: "/achievements" },
+  { name: "Learn", path: "/learn" },
+  { name: "Contact", path: "/contact" },
 ];
 
 export default function Navbar() {
@@ -22,119 +22,92 @@ export default function Navbar() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    function handleKeys(event: KeyboardEvent) {
+    const handleKey = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setOpen((value) => !value);
+        setOpen((current) => !current);
       }
-
       if (event.key === "Escape") setOpen(false);
-    }
+    };
 
-    window.addEventListener("keydown", handleKeys);
-    return () => window.removeEventListener("keydown", handleKeys);
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
   }, []);
 
   useEffect(() => {
-    if (open) {
-      const timer = window.setTimeout(() => inputRef.current?.focus(), 50);
-      return () => window.clearTimeout(timer);
-    }
-    setQuery("");
+    if (open) inputRef.current?.focus();
+    else setQuery("");
   }, [open]);
 
-  const filtered = destinations.filter((destination) =>
-    destination.name.toLowerCase().includes(query.toLowerCase())
+  const filtered = links.filter((link) =>
+    link.name.toLowerCase().includes(query.toLowerCase())
   );
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[100] border-b border-white/[0.08] bg-[#05070a]/90 backdrop-blur-xl">
-        <div className="mx-auto flex h-[68px] max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-7 lg:px-10">
-          <Link href="/" className="flex shrink-0 items-center gap-3">
-            <Image
-              src="/icon.png"
-              alt="Nusrat Mohiuddin"
-              width={34}
-              height={34}
-              priority
-              className="rounded-sm"
-            />
-            <div className="hidden sm:block">
-              <div className="text-sm font-semibold tracking-wide text-white">
-                NUSRAT MOHIUDDIN
-              </div>
-              <div className="font-mono text-[9px] tracking-[0.22em] text-cyan-400/70">
-                PERSONAL INTERFACE
-              </div>
-            </div>
+      <header className="fixed inset-x-0 top-0 z-[100] px-3 pt-3 sm:px-6 sm:pt-5">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-white/[0.09] bg-[#071018]/65 px-4 py-3 shadow-[0_8px_40px_rgba(0,0,0,0.2)] backdrop-blur-2xl sm:px-7">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5">
+            <Image src="/icon.png" alt="Logo" width={29} height={29} priority />
+            <span className="hidden text-xs font-medium tracking-[0.12em] text-white sm:block">
+              NUSRAT MOHIUDDIN
+            </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex">
-            {destinations.map((item) => {
+          <div className="hidden items-center gap-5 xl:flex">
+            {links.map((link) => {
               const active =
-                pathname === item.path ||
-                (item.path !== "/" && pathname.startsWith(item.path + "/"));
+                pathname === link.path ||
+                (link.path !== "/" && pathname.startsWith(link.path + "/"));
 
               return (
                 <Link
-                  key={item.path}
-                  href={item.path}
-                  className={`relative px-3 py-2 text-xs transition-colors ${
-                    active
-                      ? "text-cyan-300"
-                      : "text-slate-400 hover:text-white"
+                  key={link.path}
+                  href={link.path}
+                  className={`relative py-2 text-[11px] tracking-wide transition-colors ${
+                    active ? "text-cyan-200" : "text-slate-400 hover:text-white"
                   }`}
                 >
-                  {item.name}
+                  {link.name}
                   {active && (
-                    <span className="absolute inset-x-3 -bottom-[14px] h-[2px] bg-cyan-300 shadow-[0_0_12px_#00f5ff]" />
+                    <span className="absolute -bottom-1 left-0 h-px w-full bg-cyan-300 shadow-[0_0_8px_#00f5ff]" />
                   )}
                 </Link>
               );
             })}
-          </nav>
+          </div>
 
-          <div className="flex shrink-0 items-center gap-3">
-            <div className="hidden items-center gap-2 font-mono text-[9px] tracking-widest text-slate-500 xl:flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              INTERFACE READY
-            </div>
-
+          <div className="flex items-center gap-3">
+            <span className="hidden font-mono text-[9px] tracking-widest text-cyan-200/50 2xl:block">
+              NM // ONLINE
+            </span>
             <button
               onClick={() => setOpen(true)}
-              className="flex items-center gap-2 border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-slate-300 transition hover:border-cyan-400/50 hover:text-cyan-200"
-              aria-label="Open command launcher"
+              className="font-mono text-[10px] tracking-widest text-slate-400 transition hover:text-cyan-200"
+              aria-label="Open command interface"
             >
               <span className="text-cyan-300">&gt;_</span>
-              <span className="hidden sm:inline">COMMAND</span>
-              <kbd className="hidden border border-white/10 px-1.5 py-0.5 font-mono text-[9px] text-slate-500 sm:inline">
-                CTRL K
-              </kbd>
+              <span className="ml-2 hidden sm:inline">COMMAND</span>
             </button>
-
             <button
-              className="lg:hidden border border-white/10 px-3 py-2 text-xs text-slate-300"
               onClick={() => setOpen(true)}
-              aria-label="Open navigation"
+              className="xl:hidden font-mono text-[10px] tracking-widest text-slate-400"
             >
               MENU
             </button>
           </div>
-        </div>
+        </nav>
 
-        <div className="flex gap-1 overflow-x-auto border-t border-white/[0.06] px-3 py-2 lg:hidden">
-          {destinations.map((item) => (
+        <div className="mx-auto mt-2 flex max-w-7xl justify-center gap-5 overflow-x-auto rounded-full border border-white/[0.06] bg-[#071018]/55 px-4 py-2 backdrop-blur-xl xl:hidden">
+          {links.map((link) => (
             <Link
-              key={item.path}
-              href={item.path}
-              className={`shrink-0 px-3 py-1.5 text-[11px] ${
-                pathname === item.path
-                  ? "bg-cyan-400/10 text-cyan-200"
-                  : "text-slate-400"
+              key={link.path}
+              href={link.path}
+              className={`shrink-0 text-[10px] ${
+                pathname === link.path ? "text-cyan-200" : "text-slate-400"
               }`}
             >
-              {item.name}
+              {link.name}
             </Link>
           ))}
         </div>
@@ -142,65 +115,53 @@ export default function Navbar() {
 
       {open && (
         <div
-          className="fixed inset-0 z-[200] flex items-start justify-center bg-black/75 px-4 pt-[15vh] backdrop-blur-md"
+          className="fixed inset-0 z-[200] flex items-start justify-center bg-black/65 px-4 pt-[18vh] backdrop-blur-lg"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) setOpen(false);
           }}
         >
-          <section className="w-full max-w-xl border border-cyan-300/30 bg-[#080e14] shadow-[0_20px_100px_rgba(0,0,0,0.7)]">
+          <div className="w-full max-w-lg border border-cyan-200/20 bg-[#071018]/95 shadow-[0_0_70px_rgba(0,245,255,0.08)]">
             <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
               <span className="font-mono text-cyan-300">&gt;_</span>
               <input
                 ref={inputRef}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Enter a destination..."
+                placeholder="Navigate to..."
                 className="min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-slate-600"
               />
               <button
                 onClick={() => setOpen(false)}
-                className="font-mono text-xs text-slate-500 hover:text-white"
+                className="font-mono text-[10px] text-slate-500"
               >
                 ESC
               </button>
             </div>
 
-            <div className="border-b border-white/[0.06] px-5 py-3 font-mono text-[9px] tracking-[0.2em] text-slate-600">
-              NAVIGATION DIRECTORIES
-            </div>
-
-            <div className="p-2">
-              {filtered.length > 0 ? (
-                filtered.map((item) => (
-                  <Link
-                    key={item.path}
-                    href={item.path}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-between px-4 py-3 text-sm text-slate-300 transition hover:bg-cyan-400/[0.08] hover:text-cyan-200"
-                  >
-                    <span>
-                      <span className="mr-4 font-mono text-[10px] text-cyan-500/60">
-                        {item.code}
-                      </span>
-                      {item.name}
+            <div className="p-3">
+              {filtered.map((link, index) => (
+                <Link
+                  key={link.path}
+                  href={link.path}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between px-4 py-3 text-sm text-slate-300 transition hover:bg-cyan-300/[0.06] hover:text-cyan-100"
+                >
+                  <span>
+                    <span className="mr-4 font-mono text-[10px] text-cyan-400/60">
+                      0{index + 1}
                     </span>
-                    <span className="font-mono text-xs text-slate-600">
-                      OPEN ↗
-                    </span>
-                  </Link>
-                ))
-              ) : (
-                <p className="px-4 py-8 text-center text-xs text-slate-500">
-                  NO MATCHING DESTINATION
+                    {link.name}
+                  </span>
+                  <span className="font-mono text-[10px] text-cyan-300/60">↗</span>
+                </Link>
+              ))}
+              {filtered.length === 0 && (
+                <p className="p-5 text-center text-xs text-slate-500">
+                  No matching destination.
                 </p>
               )}
             </div>
-
-            <div className="flex justify-between border-t border-white/10 px-5 py-3 font-mono text-[9px] tracking-widest text-slate-600">
-              <span>PERSONAL INTERFACE</span>
-              <span>ESC TO CLOSE</span>
-            </div>
-          </section>
+          </div>
         </div>
       )}
     </>
