@@ -101,18 +101,38 @@ select {
    CUSTOM CURSOR
 ======================================== */
 
-html,
-body {
-  cursor: none;
+@media (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  label,
+  [role="button"] {
+    cursor: none !important;
+  }
 }
 
-a,
-button,
-input,
-textarea,
-select,
-label {
-  cursor: none !important;
+:focus-visible {
+  outline: 1px solid rgba(103, 232, 249, 0.85);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ========================================
