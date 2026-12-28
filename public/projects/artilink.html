@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ArtiLink | Nusrat Mohiuddin</title>
+<meta name="claude:search" content="Part of a minimal dark and cyan 3D portfolio site with separate pages. A project page with a large 3D centrepiece and a short overview.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A healthcare-assistance ecosystem combining wearable technology, robotics and artificial intelligence.">
+<meta name="theme-color" content="#020a0d">
+<meta property="og:title" content="ArtiLink | Nusrat Mohiuddin">
+<meta property="og:description" content="A healthcare-assistance ecosystem combining wearable technology, robotics and artificial intelligence.">
+<meta property="og:url" content="https://nusratmdn.netlify.app/projects/artilink">
+<meta property="og:image" content="https://nusratmdn.netlify.app/images/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/icon.png">
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+</head>
+<body data-build="1">
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" aria-hidden="true"><img src="../images/mark.webp" alt="" width="512" height="505"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="../index.html"><img src="../images/mark.webp" alt="" width="44" height="44">Nusrat Mohiuddin</a>
+  <nav id="menu" aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../about.html">About</a>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../achievements.html">Achievements</a>
+    <a href="../learn.html">Learn</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+  <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<main id="main">
+<section class="p-hero" data-pose="pRobot" data-drag>
+  <h1 class="p-title"><b style="font-size:18vw;font-stretch:104%">ArtiLink</b></h1>
+  <div class="hero-foot"><p class="lead">Technology designed around care.</p><p class="cue">Scroll to explore</p></div>
+</section>
+<section class="chapter" data-pose="pRobotSide" data-drag>
+  <div>
+    <h2>About the project</h2>
+    <p class="lead">ArtiLink supports people who need continuous care. It brings together a smart health-monitoring bracelet, a patient-following companion robot and an AI assistant, so patients are supported and caregivers have help.</p>
+    
+    <p class="status">Shortlisted for the BIC LPU 2026 finale</p>
+  </div>
+</section>
+<section class="chapter" data-pose="artilink" data-drag>
+  <div>
+    <h2>One system, four parts</h2>
+    <div class="views" role="group" aria-label="Look around the system">
+      <button data-view="all" aria-pressed="true" data-text="Drag to turn the robot, or pick a part to look closer.">Whole system</button>
+      <button data-view="bracelet" aria-pressed="false" data-text="The smart bracelet monitors the wearer's health.">Bracelet</button>
+      <button data-view="robot" aria-pressed="false" data-text="The medical companion robot follows the patient.">Companion robot</button>
+      <button data-view="ai" aria-pressed="false" data-text="An AI assistant supports patients and helps caregivers.">AI assistant</button>
+      <button data-view="medicine" aria-pressed="false" data-text="ArtiLink reminds patients about their medicine and delivers it.">Medicine</button>
+    </div>
+    <p class="lead" id="view-text" aria-live="polite">Drag to turn the robot, or pick a part to look closer.</p>
+  </div>
+</section>
+<section class="shot" data-pose="none"><figure><div class="photo reveal"><img data-drift src="../images/artilink.webp" alt="The ArtiLink team kneeling beside their blue and white medical robot, holding up medals." width="1280" height="761" loading="lazy"></div><figcaption>The ArtiLink team and the real robot.</figcaption></figure></section>
+</main>
+<a class="next" href="iris.html"><span>Next</span><b>IRIS</b></a>
+<footer>
+  <span>© 2026 Nusrat Mohiuddin</span>
+  <div><a href="https://www.instagram.com/nusrat_mdn/" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@nusratmdn" rel="me noopener">YouTube</a></div>
+</footer>
+<script src="../js/three.bundle.js"></script>
+<script src="../js/shapes.js"></script>
+<script src="../js/scene.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

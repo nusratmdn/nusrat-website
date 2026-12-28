@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Projects | Nusrat Mohiuddin</title>
+<meta name="claude:search" content="Part of a minimal dark and cyan 3D portfolio site with separate pages. Three projects, each shown with its own 3D object: a robot, an eye and the Earth.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore ArtiLink, IRIS and There’s No Planet B: projects in healthcare innovation, identity technology and sustainability.">
+<meta name="theme-color" content="#020a0d">
+<meta property="og:title" content="Projects | Nusrat Mohiuddin">
+<meta property="og:description" content="Explore ArtiLink, IRIS and There’s No Planet B: projects in healthcare innovation, identity technology and sustainability.">
+<meta property="og:url" content="https://nusratmdn.netlify.app/projects">
+<meta property="og:image" content="https://nusratmdn.netlify.app/images/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" aria-hidden="true"><img src="images/mark.webp" alt="" width="512" height="505"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="index.html"><img src="images/mark.webp" alt="" width="44" height="44">Nusrat Mohiuddin</a>
+  <nav id="menu" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html" aria-current="page">Projects</a>
+    <a href="achievements.html">Achievements</a>
+    <a href="learn.html">Learn</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<main id="main">
+<h1 class="sr">Projects</h1>
+<section class="chapter first" data-pose="artilink" data-drag>
+  <div>
+    <h2>ArtiLink</h2>
+    <p class="lead">Healthcare assistance through wearable technology, robotics and AI.</p>
+    <p class="status">Shortlisted for the BIC LPU 2026 finale</p>
+    <a class="btn" href="projects/artilink.html">View ArtiLink</a>
+  </div>
+</section>
+<section class="chapter" data-pose="iris" data-drag>
+  <div>
+    <h2>IRIS</h2>
+    <p class="lead">Digital identity based on who a person is, not what they remember.</p>
+    <p class="status">In development</p>
+    <a class="btn" href="projects/iris.html">View IRIS</a>
+  </div>
+</section>
+<section class="chapter first" data-pose="planet" data-drag>
+  <div>
+    <h2>There's No Planet B</h2>
+    <p class="lead">An initiative to reduce carbon footprints and protect ecosystems.</p>
+    <p class="status">Early stage</p>
+    <a class="btn" href="projects/theres-no-planet-b.html">View There's No Planet B</a>
+  </div>
+</section>
+</main>
+<a class="next" href="achievements.html"><span>Next</span><b>Achievements</b></a>
+<footer>
+  <span>© 2026 Nusrat Mohiuddin</span>
+  <div><a href="https://www.instagram.com/nusrat_mdn/" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@nusratmdn" rel="me noopener">YouTube</a></div>
+</footer>
+<script src="js/three.bundle.js"></script>
+<script src="js/shapes.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

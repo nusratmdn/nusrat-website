@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IRIS | Nusrat Mohiuddin</title>
+<meta name="claude:search" content="Part of a minimal dark and cyan 3D portfolio site with separate pages. A project page with a large 3D centrepiece and a short overview.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="An exploration of identity systems that focus on who a person is, rather than what they remember.">
+<meta name="theme-color" content="#020a0d">
+<meta property="og:title" content="IRIS | Nusrat Mohiuddin">
+<meta property="og:description" content="An exploration of identity systems that focus on who a person is, rather than what they remember.">
+<meta property="og:url" content="https://nusratmdn.netlify.app/projects/iris">
+<meta property="og:image" content="https://nusratmdn.netlify.app/images/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/icon.png">
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" aria-hidden="true"><img src="../images/mark.webp" alt="" width="512" height="505"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="../index.html"><img src="../images/mark.webp" alt="" width="44" height="44">Nusrat Mohiuddin</a>
+  <nav id="menu" aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../about.html">About</a>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../achievements.html">Achievements</a>
+    <a href="../learn.html">Learn</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+  <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<main id="main">
+<section class="p-hero" data-pose="pIris" data-drag>
+  <h1 class="p-title"><b style="font-size:30vw;font-stretch:128%">IRIS</b></h1>
+  <div class="hero-foot"><p class="lead">Identity beyond passwords.</p><p class="cue">Scroll to explore</p></div>
+</section>
+<section class="chapter" data-pose="pIrisSide" data-drag>
+  <div>
+    <h2>About the project</h2>
+    <p class="lead">IRIS stands for Intelligent Risk Identity System. Instead of relying only on passwords or PINs, it aims to establish identity through characteristics of the individual, and explores how risk could be assessed along the way.</p>
+    <ul class="areas"><li>Digital identity</li><li>Identity verification concepts</li><li>Risk-aware systems</li><li>Web application development</li></ul>
+    <p class="status">In development</p>
+  </div>
+</section>
+<section class="shot" data-pose="none"><figure><div class="photo reveal"><img data-drift src="../images/iris.webp" alt="The IRIS logo: chrome letters with a glowing blue eye in place of the R's bowl." width="1494" height="819" loading="lazy"></div></figure></section>
+</main>
+<a class="next" href="theres-no-planet-b.html"><span>Next</span><b>There's No Planet B</b></a>
+<footer>
+  <span>© 2026 Nusrat Mohiuddin</span>
+  <div><a href="https://www.instagram.com/nusrat_mdn/" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@nusratmdn" rel="me noopener">YouTube</a></div>
+</footer>
+<script src="../js/three.bundle.js"></script>
+<script src="../js/shapes.js"></script>
+<script src="../js/scene.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

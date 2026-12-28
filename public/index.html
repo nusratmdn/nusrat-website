@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nusrat Mohiuddin | Digital portfolio</title>
+<meta name="claude:search" content="Home page of a minimal dark and cyan 3D portfolio. Scrolling builds a robot piece by piece until it wakes up, with links to separate About, Projects, Achievements, Learn and Contact pages.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The digital portfolio of Nusrat Mohiuddin, exploring artificial intelligence, robotics, software and innovation.">
+<meta name="theme-color" content="#020a0d">
+<meta property="og:title" content="Nusrat Mohiuddin | Digital portfolio">
+<meta property="og:description" content="The digital portfolio of Nusrat Mohiuddin, exploring artificial intelligence, robotics, software and innovation.">
+<meta property="og:url" content="https://nusratmdn.netlify.app/">
+<meta property="og:image" content="https://nusratmdn.netlify.app/images/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" aria-hidden="true"><img src="images/mark.webp" alt="" width="512" height="505"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="index.html"><img src="images/mark.webp" alt="" width="44" height="44">Nusrat Mohiuddin</a>
+  <nav id="menu" aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="achievements.html">Achievements</a>
+    <a href="learn.html">Learn</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<main id="main">
+<section class="hero" data-pose="hero">
+  <h1 class="name" aria-label="Nusrat Mohiuddin"><span aria-hidden="true"><b class="a">NUSRAT</b></span><span aria-hidden="true"><b class="z">MOHIUDDIN</b></span></h1>
+  <div class="hero-foot">
+    <p class="lead">Ideas are only the beginning. Building is where they become real.</p>
+    <p class="cue">Scroll to build</p>
+  </div>
+</section>
+
+<section id="build" aria-label="How I work">
+  <div class="behind" aria-hidden="true"><p data-step="0">Learn</p><p data-step="1">Build</p><p data-step="2">Improve</p></div>
+  <div class="front">
+    <div data-step="0"><h2>Learn</h2><p class="lead">Understand the concepts.</p></div>
+    <div data-step="1"><h2>Build</h2><p class="lead">Turn ideas into real projects.</p></div>
+    <div data-step="2"><h2>Improve</h2><p class="lead">Test, refine, repeat.</p></div>
+    <div data-step="3" class="hello">
+      <h2>Hi, I'm Nusrat.</h2>
+      <p class="lead">An aspiring AI engineer and innovator, working with AI, robotics and software.</p>
+      <div class="acts"><a class="btn" href="projects.html">See my projects</a><a class="link" href="about.html">About me</a></div>
+    </div>
+  </div>
+  <i class="mark" data-pose="learn" style="top:24%"></i>
+  <i class="mark" data-pose="build" style="top:52%"></i>
+  <i class="mark" data-pose="improve" style="top:74%"></i>
+  <i class="mark" data-pose="awake" style="top:86%"></i>
+</section>
+</main>
+<footer>
+  <span>© 2026 Nusrat Mohiuddin</span>
+  <div><a href="https://www.instagram.com/nusrat_mdn/" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@nusratmdn" rel="me noopener">YouTube</a></div>
+</footer>
+<script src="js/three.bundle.js"></script>
+<script src="js/shapes.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
