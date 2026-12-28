@@ -24,7 +24,7 @@ export default function AnimatedName() {
             </motion.div>
           )}
 
-          <h1 className="relative z-20 whitespace-nowrap text-[clamp(2rem,7.1vw,6.8rem)] font-extrabold tracking-[-0.045em] text-white">
+          <h1 aria-label={NAME} className="relative z-20 whitespace-nowrap text-[clamp(1.65rem,7.1vw,6.8rem)] font-extrabold tracking-[-0.055em] text-white">
             {reduceMotion
               ? NAME
               : [...NAME].map((letter, index) => (

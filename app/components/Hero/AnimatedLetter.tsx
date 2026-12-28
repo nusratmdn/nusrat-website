@@ -37,6 +37,7 @@ export default function AnimatedLetter({
       {/* Cyan Glow Layer */}
 
       <motion.span
+        aria-hidden="true"
         className="absolute inset-0 text-cyan-300"
 
         initial={{

@@ -1,3 +1,7 @@
+export const metadata = { title: "About | Nusrat Mohiuddin", description: "Meet Nusrat Mohiuddin — an AI, robotics and innovation enthusiast exploring technology through hands-on projects." };
+
+import Reveal from "@/app/components/Reveal";
+
 
 export default function AboutPage() {
   const interests = [
@@ -15,7 +19,7 @@ export default function AboutPage() {
           PERSONAL PROFILE / 002
         </p>
 
-        <section className="relative mt-12 grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
+        <Reveal><section className="relative mt-12 grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
           <div className="relative">
             <div className="absolute -left-12 top-0 h-52 w-52 rounded-full bg-cyan-400/10 blur-[100px]" />
 
@@ -64,9 +68,9 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-        </section>
+        </section></Reveal>
 
-        <section className="mt-24 border-t border-white/10 pt-8">
+        <Reveal delay={0.08}><section className="mt-24 border-t border-white/10 pt-8">
           <div className="grid gap-8 sm:grid-cols-[220px_1fr]">
             <div>
               <p className="font-mono text-[10px] tracking-[0.25em] text-cyan-300">
@@ -91,9 +95,9 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
-        </section>
+        </section></Reveal>
 
-        <section className="mt-20 border-t border-white/10 pt-8">
+        <Reveal delay={0.14}><section className="mt-20 border-t border-white/10 pt-8">
           <p className="font-mono text-[10px] tracking-[0.25em] text-cyan-300">
             02 / PHILOSOPHY
           </p>
@@ -102,7 +106,7 @@ export default function AboutPage() {
             "Don't just learn how technology works. Explore what you can
             create with it."
           </p>
-        </section>
+        </section></Reveal>
       </div>
     </main>
   );

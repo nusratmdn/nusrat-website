@@ -1,3 +1,7 @@
+export const metadata = { title: "Learning & Interests | Nusrat Mohiuddin", description: "Explore the areas of technology, robotics, AI and software that inspire Nusrat Mohiuddin." };
+
+import Reveal from "@/app/components/Reveal";
+
 
 const fields = [
   {
@@ -43,7 +47,7 @@ export default function LearnPage() {
           </p>
         </div>
 
-        <section className="relative py-16 sm:py-24">
+        <Reveal><section className="relative py-16 sm:py-24">
           <div className="absolute right-0 top-16 h-56 w-56 rounded-full bg-cyan-400/[0.06] blur-[100px]" />
 
           <p className="font-mono text-[10px] tracking-[0.25em] text-slate-500">
@@ -63,9 +67,9 @@ export default function LearnPage() {
             I enjoy learning by experimenting, building projects and
             understanding how things work beyond the surface.
           </p>
-        </section>
+        </section></Reveal>
 
-        <section className="border-t border-white/10 pt-8">
+        <Reveal delay={0.08}><section className="border-t border-white/10 pt-8">
           <div className="mb-10 grid gap-4 sm:grid-cols-[1fr_220px]">
             <div>
               <p className="font-mono text-[10px] tracking-[0.25em] text-cyan-300">
@@ -103,9 +107,9 @@ export default function LearnPage() {
               </span>
             </article>
           ))}
-        </section>
+        </section></Reveal>
 
-        <section className="mt-20 border-y border-cyan-300/20 py-10 sm:py-14">
+        <Reveal delay={0.14}><section className="mt-20 border-y border-cyan-300/20 py-10 sm:py-14">
           <p className="font-mono text-[10px] tracking-[0.25em] text-cyan-300">
             THE APPROACH
           </p>
@@ -135,7 +139,7 @@ export default function LearnPage() {
               </p>
             </div>
           </div>
-        </section>
+        </section></Reveal>
       </div>
     </main>
   );

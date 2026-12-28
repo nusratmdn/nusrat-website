@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Reveal from "@/app/components/Reveal";
 
 export default function ContactPage() {
   const [name, setName] = useState("");
@@ -28,7 +29,7 @@ export default function ContactPage() {
         </p>
 
         <div className="mt-12 grid gap-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
-          <section>
+          <Reveal><section>
             <h1 className="text-5xl font-medium tracking-tight sm:text-7xl">
               Let's
               <br />
@@ -77,9 +78,9 @@ export default function ContactPage() {
                 </a>
               </div>
             </div>
-          </section>
+          </section></Reveal>
 
-          <section className="relative">
+          <Reveal delay={0.12}><section className="relative">
             <div className="absolute -inset-5 bg-cyan-400/[0.025] blur-2xl" />
 
             <div className="relative border-y border-cyan-300/20 py-8 sm:px-8">
@@ -162,7 +163,7 @@ export default function ContactPage() {
                 prepared for sending.
               </p>
             </div>
-          </section>
+          </section></Reveal>
         </div>
       </div>
     </main>

@@ -165,3 +165,101 @@ select {
     --page-padding: 20px;
   }
 }
+
+/* ========================================
+   MOTION SYSTEM / CINEMATIC DETAILS
+======================================== */
+
+:root {
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-container {
+  width: min(100% - (var(--page-padding) * 2), var(--page-width));
+  margin-inline: auto;
+}
+
+.eyebrow {
+  color: rgba(103, 232, 249, 0.85);
+  font-family: var(--font-inter), sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.28em;
+  line-height: 1.7;
+}
+
+.section-heading {
+  max-width: 760px;
+  font-family: var(--font-space), sans-serif;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+}
+
+.section-heading span {
+  color: rgba(103, 232, 249, 0.9);
+}
+
+.line-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 10px;
+  color: #a5f3fc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  transition: color 300ms ease, gap 300ms ease;
+}
+
+.line-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(34,211,238,0.9), transparent);
+  content: "";
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 500ms var(--ease-cinematic);
+}
+
+.line-link:hover { color: white; gap: 23px; }
+.line-link:hover::after { transform: scaleX(1); }
+
+.project-feature img { will-change: transform; }
+.milestone-row { transition: padding-left 500ms var(--ease-cinematic), border-color 300ms ease; }
+.milestone-row:hover { padding-left: 10px; border-color: rgba(34,211,238,0.35); }
+
+.ambient-orb {
+  animation: ambient-drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift {
+  0% { transform: translate3d(-2%, -1%, 0) scale(0.96); }
+  100% { transform: translate3d(3%, 2%, 0) scale(1.08); }
+}
+
+@keyframes scanline-pass {
+  0% { transform: translateY(-120%); opacity: 0; }
+  12% { opacity: 0.5; }
+  88% { opacity: 0.25; }
+  100% { transform: translateY(120vh); opacity: 0; }
+}
+
+.cinematic-scanline {
+  animation: scanline-pass 8s linear infinite;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-cinematic);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb, .cinematic-scanline { animation: none !important; }
+  .milestone-row, .line-link, .line-link::after { transition: none !important; }
+}

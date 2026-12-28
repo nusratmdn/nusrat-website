@@ -5,6 +5,7 @@ import "./globals.css";
 import Cursor from "./components/Cursor/Cursor";
 import Navbar from "./components/Navbar/Navbar";
 import Footer from "./components/Footer";
+import ScrollProgress from "./components/ScrollProgress";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -51,6 +52,7 @@ export default function RootLayout({
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body className={`${inter.variable} ${spaceGrotesk.variable}`}>
+        <ScrollProgress />
         <Cursor />
         <Navbar />
         {children}

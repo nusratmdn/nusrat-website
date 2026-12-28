@@ -2,6 +2,7 @@ import { getPublicImage } from "@/app/lib/public-image";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Reveal from "@/app/components/Reveal";
 
 const projectData = {
   artilink: {
@@ -67,6 +68,13 @@ const projectData = {
 
 type ProjectSlug = keyof typeof projectData;
 
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!(slug in projectData)) return { title: "Project not found" };
+  const project = projectData[slug as ProjectSlug];
+  return { title: `${project.name} | Project`, description: project.description };
+}
+
 export default async function ProjectDetailPage({
   params,
 }: {
@@ -101,7 +109,7 @@ export default async function ProjectDetailPage({
           </p>
         </div>
 
-        <section className="relative py-14 sm:py-20">
+        <Reveal><section className="relative py-14 sm:py-20">
           <div className="absolute right-0 top-10 h-64 w-64 rounded-full bg-cyan-400/[0.05] blur-[110px]" />
 
           <div className="relative flex flex-wrap items-center gap-3">
@@ -122,9 +130,9 @@ export default async function ProjectDetailPage({
           <p className="relative mt-6 max-w-2xl text-sm leading-8 text-slate-400 sm:text-base">
             {project.description}
           </p>
-        </section>
+        </section></Reveal>
 
-        <section className="relative overflow-hidden border border-white/10 bg-[#080E14]">
+        <Reveal delay={0.08}><section className="relative overflow-hidden border border-white/10 bg-[#080E14]">
           <div className="absolute left-0 top-0 z-10 h-px w-1/3 bg-cyan-300/70" />
 
           {projectImage ? (
@@ -145,9 +153,9 @@ export default async function ProjectDetailPage({
           )}
 
           <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-[#05070A]/50 to-transparent" />
-        </section>
+        </section></Reveal>
 
-        <section className="mt-20 grid gap-12 border-b border-white/10 pb-16 sm:grid-cols-[180px_1fr] sm:gap-16">
+        <Reveal delay={0.12}><section className="mt-20 grid gap-12 border-b border-white/10 pb-16 sm:grid-cols-[180px_1fr] sm:gap-16">
           <div>
             <p className="font-mono text-[10px] tracking-[0.25em] text-cyan-300">
               01 / OVERVIEW
@@ -163,9 +171,9 @@ export default async function ProjectDetailPage({
               {project.overview}
             </p>
           </div>
-        </section>
+        </section></Reveal>
 
-        <section className="mt-16 grid gap-12 sm:grid-cols-[180px_1fr] sm:gap-16">
+        <Reveal delay={0.16}><section className="mt-16 grid gap-12 sm:grid-cols-[180px_1fr] sm:gap-16">
           <div>
             <p className="font-mono text-[10px] tracking-[0.25em] text-cyan-300">
               02 / FOCUS AREAS
@@ -194,9 +202,9 @@ export default async function ProjectDetailPage({
               ))}
             </div>
           </div>
-        </section>
+        </section></Reveal>
 
-        <section className="mt-20 border-y border-cyan-300/20 py-10 sm:py-12">
+        <Reveal delay={0.12}><section className="mt-20 border-y border-cyan-300/20 py-10 sm:py-12">
           <p className="font-mono text-[9px] tracking-[0.25em] text-cyan-300">
             PROJECT STATUS
           </p>
@@ -204,7 +212,7 @@ export default async function ProjectDetailPage({
           <p className="mt-4 text-xl font-light text-white sm:text-2xl">
             {project.status}
           </p>
-        </section>
+        </section></Reveal>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-6">
           <Link
