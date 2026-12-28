@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>About | Nusrat Mohiuddin</title>
-<meta name="claude:search" content="Part of a minimal dark and cyan 3D portfolio site with separate pages. A short introduction beside a 3D robot that follows the cursor.">
+<meta name="claude:search" content="Part of a minimal dark and cyan 3D portfolio site with separate pages. A portrait, a short introduction and a scrolling timeline.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Meet Nusrat Mohiuddin, an AI, robotics and innovation enthusiast exploring technology through hands-on projects.">
 <meta name="theme-color" content="#020a0d">
@@ -27,23 +27,35 @@
     <a href="about.html" aria-current="page">About</a>
     <a href="projects.html">Projects</a>
     <a href="achievements.html">Achievements</a>
+    <a href="gallery.html">Gallery</a>
     <a href="learn.html">Learn</a>
     <a href="contact.html">Contact</a>
   </nav>
   <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 <main id="main">
-<section class="chapter first" data-pose="portrait">
+<section class="intro" data-pose="none">
   <div>
     <h1>Curiosity drives creation.</h1>
-    <p class="lead">I'm Nusrat Mohiuddin, an aspiring AI engineer and innovator interested in technology that can make a meaningful difference.</p>
+    <p class="lead">I'm Nusrat Mohiuddin, an aspiring AI engineer and innovator. I like taking an idea out of my head and seeing it work in front of me.</p>
   </div>
+  <div class="photo reveal"><img src="images/portrait.webp" alt="Portrait of Nusrat Mohiuddin in a striped shirt." width="728" height="884"></div>
 </section>
-<section class="chapter first" data-pose="profile">
-  <div>
-    <p class="read-big" data-read>I enjoy exploring ideas, experimenting with technology and turning concepts into real projects. I believe the best way to understand technology is to build with it.</p>
-    <ul class="areas"><li>Artificial intelligence</li><li>Robotics</li><li>Python and software</li><li>Innovation</li></ul>
-  </div>
+
+<section class="story-wrap" data-pose="none">
+  <h2>How I got here</h2>
+  <ol class="story">
+    <li><b>The start</b><h3>Watching my dad code</h3><p class="soft">He's an IT engineer. I grew up seeing him write code and wanted to do it too.</p></li>
+    <li><b>2025</b><h3>15 days of robotics</h3><p class="soft">I joined a community robotics class. Fifteen days in, we entered the World Robot Olympiad and came second in Oman.</p></li>
+    <li><b>After school</b><h3>Building at home</h3><p class="soft">A dancing robot, remote-control cars and a Rubik's Cube solver.</p></li>
+    <li><b>December 2025</b><h3>Python and NeuroSched</h3><p class="soft">I took Harvard's CS50P online and built NeuroSched as my final project.</p></li>
+    <li><b>February 2026</b><h3>First place with Team ArtiLink</h3><p class="soft">Our team won RoboMed at RoboFest Oman and was invited to the World Championship.</p></li>
+    <li><b>Mid 2026</b><h3>Sharing what I learned</h3><p class="soft">I ran interactive robotics and AI sessions for students in Hyderabad, and spoke about it on Munsif TV.</p></li>
+  </ol>
+</section>
+
+<section class="dream" data-pose="faint">
+  <p class="read-big" data-read>My dream is to combine robotics and AI into something extraordinary that really helps people.</p>
 </section>
 </main>
 <a class="next" href="projects.html"><span>Next</span><b>Projects</b></a>

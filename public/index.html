@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Nusrat Mohiuddin | Digital portfolio</title>
-<meta name="claude:search" content="Home page of a minimal dark and cyan 3D portfolio. Scrolling builds a robot piece by piece until it wakes up, with links to separate About, Projects, Achievements, Learn and Contact pages.">
+<meta name="claude:search" content="Home page of a minimal dark and cyan portfolio: a studio portrait, a slideshow of five projects and a TV interview, with links to About, Projects, Achievements, Gallery, Learn and Contact pages.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="The digital portfolio of Nusrat Mohiuddin, exploring artificial intelligence, robotics, software and innovation.">
 <meta name="theme-color" content="#020a0d">
@@ -27,38 +27,42 @@
     <a href="about.html">About</a>
     <a href="projects.html">Projects</a>
     <a href="achievements.html">Achievements</a>
+    <a href="gallery.html">Gallery</a>
     <a href="learn.html">Learn</a>
     <a href="contact.html">Contact</a>
   </nav>
   <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 <main id="main">
-<section class="hero" data-pose="hero">
-  <h1 class="name" aria-label="Nusrat Mohiuddin"><span aria-hidden="true"><b class="a">NUSRAT</b></span><span aria-hidden="true"><b class="z">MOHIUDDIN</b></span></h1>
-  <div class="hero-foot">
+<section class="hero" data-pose="none">
+  <div class="copy">
+    <h1><b class="a">Nusrat</b><b class="z">Mohiuddin</b></h1>
     <p class="lead">Ideas are only the beginning. Building is where they become real.</p>
-    <p class="cue">Scroll to build</p>
+    <div class="acts"><a class="btn" href="projects.html">See my projects</a><a class="link" href="about.html">About me</a></div>
+  </div>
+  <div class="faces">
+    <img class="on" src="images/studio-1.webp" alt="Nusrat Mohiuddin in a dark blazer and white shirt, in a TV studio." width="1072" height="880">
+    <img src="images/studio-2.webp" alt="" width="1072" height="880">
   </div>
 </section>
 
-<section id="build" aria-label="How I work">
-  <div class="behind" aria-hidden="true"><p data-step="0">Learn</p><p data-step="1">Build</p><p data-step="2">Improve</p></div>
-  <div class="front">
-    <div data-step="0"><h2>Learn</h2><p class="lead">Understand the concepts.</p></div>
-    <div data-step="1"><h2>Build</h2><p class="lead">Turn ideas into real projects.</p></div>
-    <div data-step="2"><h2>Improve</h2><p class="lead">Test, refine, repeat.</p></div>
-    <div data-step="3" class="hello">
-      <h2>Hi, I'm Nusrat.</h2>
-      <p class="lead">An aspiring AI engineer and innovator, working with AI, robotics and software.</p>
-      <div class="acts"><a class="btn" href="projects.html">See my projects</a><a class="link" href="about.html">About me</a></div>
-    </div>
-  </div>
-  <i class="mark" data-pose="learn" style="top:24%"></i>
-  <i class="mark" data-pose="build" style="top:52%"></i>
-  <i class="mark" data-pose="improve" style="top:74%"></i>
-  <i class="mark" data-pose="awake" style="top:86%"></i>
+<section class="work" data-pose="none" aria-label="Projects">
+  <div class="bar"><h2>What I've been building</h2><div class="ctrl"><span id="reel-count" aria-live="polite">1 of 5</span><button id="prev" aria-label="Previous project">‹</button><button id="next" aria-label="Next project">›</button></div></div>
+  <ul class="reel" tabindex="0" aria-label="Project slideshow">
+    <li><a href="projects/iris.html"><figure><img src="images/iris.webp" alt="The IRIS logo, with a glowing blue eye."></figure><h3>IRIS</h3><p class="soft">Identity beyond passwords</p></a></li>
+    <li><a href="projects/neurosched.html"><figure><img src="images/neurosched-code.webp" alt="The NeuroSched project open in a code editor." loading="lazy" style="object-position:0 50%"></figure><h3>NeuroSched</h3><p class="soft">A study planner written in Python</p></a></li>
+    <li><a href="projects/theres-no-planet-b.html"><figure><img src="images/planet-b.webp" alt="A badge with the Earth and the words There is no Planet B." loading="lazy" style="object-position:50% 46%"></figure><h3>There's No Planet B</h3><p class="soft">An environmental initiative</p></a></li>
+    <li><a href="projects/artilink.html"><figure><img src="images/artilink.webp" alt="Team ArtiLink with their robot and medals." loading="lazy" style="object-position:50% 40%"></figure><h3>ArtiLink</h3><p class="soft">Connected healthcare, with Team ArtiLink</p></a></li>
+    <li><a href="projects.html#future-farm"><figure><img src="images/future-farm.webp" alt="A model farm with a red barn labelled AI control center." loading="lazy"></figure><h3>Future Farm</h3><p class="soft">A model farm of 2126, built with a team</p></a></li>
+  </ul>
+</section>
+
+<section class="seen-tv" data-pose="none">
+  <div class="photo reveal"><img data-drift src="images/interview.webp" alt="Nusrat being interviewed on the Munsif TV programme Young Icon, beside a picture of the ArtiLink robot." width="1160" height="560" loading="lazy"></div>
+  <div><h2>On Munsif TV's Young Icon</h2><p class="lead">I talked about robotics, AI, and why you haven't failed as long as you keep trying.</p><a class="btn" href="https://youtu.be/gabAyHx4Gy8">Watch the interview</a></div>
 </section>
 </main>
+<a class="next" href="about.html"><span>Next</span><b>About</b></a>
 <footer>
   <span>© 2026 Nusrat Mohiuddin</span>
   <div><a href="https://www.instagram.com/nusrat_mdn/" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@nusratmdn" rel="me noopener">YouTube</a></div>

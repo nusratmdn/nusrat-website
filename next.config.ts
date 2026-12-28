@@ -10,8 +10,8 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         { source: "/", destination: "/index.html" },
-        { source: "/:page(about|projects|achievements|learn|contact)", destination: "/:page.html" },
-        { source: "/projects/:slug(artilink|iris|theres-no-planet-b)", destination: "/projects/:slug.html" },
+        { source: "/:page(about|projects|achievements|gallery|learn|contact)", destination: "/:page.html" },
+        { source: "/projects/:slug(artilink|iris|neurosched|theres-no-planet-b)", destination: "/projects/:slug.html" },
       ],
       afterFiles: [],
       fallback: [],

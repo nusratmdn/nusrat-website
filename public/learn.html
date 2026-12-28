@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Learn | Nusrat Mohiuddin</title>
-<meta name="claude:search" content="Part of a minimal dark and cyan 3D portfolio site with separate pages. Shows a half-built 3D robot and the four fields being explored.">
+<meta name="claude:search" content="Part of a minimal dark and cyan 3D portfolio site with separate pages. A particle brain and the four fields being explored, in large type that stretches on scroll.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="The areas of technology, robotics, AI and software that inspire Nusrat Mohiuddin.">
 <meta name="theme-color" content="#020a0d">
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
-<body data-build="0.62">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="loader" aria-hidden="true"><img src="images/mark.webp" alt="" width="512" height="505"></div>
 <canvas id="stage" aria-hidden="true"></canvas>
@@ -27,16 +27,17 @@
     <a href="about.html">About</a>
     <a href="projects.html">Projects</a>
     <a href="achievements.html">Achievements</a>
+    <a href="gallery.html">Gallery</a>
     <a href="learn.html" aria-current="page">Learn</a>
     <a href="contact.html">Contact</a>
   </nav>
   <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 <main id="main">
-<section class="chapter first" data-pose="parts" data-drag>
+<section class="chapter first" data-pose="brain" data-drag>
   <div>
     <h1>Explore. Experiment. Understand.</h1>
-    <p class="lead">I learn by building projects and finding out how things work beneath the surface.</p>
+    <p class="lead">Understanding a lesson isn't the same as using it. I learn by building something with it.</p>
   </div>
 </section>
 <section class="fields-wrap" data-pose="none">
@@ -46,6 +47,10 @@
     <li><h2>Software development</h2><p>Building working applications with Python.</p></li>
     <li><h2>Creative engineering</h2><p>Combining technologies to make something new.</p></li>
   </ul>
+</section>
+<section class="seen-tv" data-pose="none">
+  <div><h2>Want to start with Python?</h2><p class="lead">I made a video on taking Harvard's CS50P course for free.</p></div>
+  <div><a class="btn" style="margin:0" href="https://www.youtube.com/watch?v=dqnum9ieGfE">Watch the guide</a></div>
 </section>
 </main>
 <a class="next" href="contact.html"><span>Next</span><b>Contact</b></a>

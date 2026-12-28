@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>ArtiLink | Nusrat Mohiuddin</title>
-<meta name="claude:search" content="Part of a minimal dark and cyan 3D portfolio site with separate pages. A project page with a large 3D centrepiece and a short overview.">
+<meta name="claude:search" content="Part of a minimal dark and cyan 3D portfolio site with separate pages. A project page about a student team and their healthcare robot.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A healthcare-assistance ecosystem combining wearable technology, robotics and artificial intelligence.">
+<meta name="description" content="ArtiLink is a connected healthcare system built by Team ArtiLink.">
 <meta name="theme-color" content="#020a0d">
 <meta property="og:title" content="ArtiLink | Nusrat Mohiuddin">
-<meta property="og:description" content="A healthcare-assistance ecosystem combining wearable technology, robotics and artificial intelligence.">
+<meta property="og:description" content="ArtiLink is a connected healthcare system built by Team ArtiLink.">
 <meta property="og:url" content="https://nusratmdn.netlify.app/projects/artilink">
 <meta property="og:image" content="https://nusratmdn.netlify.app/images/social.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="../css/style.css">
 <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 </head>
-<body data-build="1">
+<body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="loader" aria-hidden="true"><img src="../images/mark.webp" alt="" width="512" height="505"></div>
 <canvas id="stage" aria-hidden="true"></canvas>
@@ -27,38 +27,22 @@
     <a href="../about.html">About</a>
     <a href="../projects.html" aria-current="page">Projects</a>
     <a href="../achievements.html">Achievements</a>
+    <a href="../gallery.html">Gallery</a>
     <a href="../learn.html">Learn</a>
     <a href="../contact.html">Contact</a>
   </nav>
   <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 <main id="main">
-<section class="p-hero" data-pose="pRobot" data-drag>
-  <h1 class="p-title"><b style="font-size:18vw;font-stretch:104%">ArtiLink</b></h1>
-  <div class="hero-foot"><p class="lead">Technology designed around care.</p><p class="cue">Scroll to explore</p></div>
+<section class="intro short" data-pose="none">
+  <div><span class="team">Team project</span><h1>ArtiLink</h1></div>
+  <p class="lead">A connected healthcare system for people who need continuous care: a smart bracelet, a companion robot and a medicine dispenser that work together.</p>
 </section>
-<section class="chapter" data-pose="pRobotSide" data-drag>
-  <div>
-    <h2>About the project</h2>
-    <p class="lead">ArtiLink supports people who need continuous care. It brings together a smart health-monitoring bracelet, a patient-following companion robot and an AI assistant, so patients are supported and caregivers have help.</p>
-    
-    <p class="status">Shortlisted for the BIC LPU 2026 finale</p>
-  </div>
+<section class="shot" data-pose="none"><figure><div class="photo reveal"><img data-drift src="../images/artilink.webp" alt="Team ArtiLink kneeling beside their blue and white robot with their mentor, holding up medals." width="1280" height="761" loading="lazy"></div><figcaption>Team ArtiLink with mentor Ubaid Ahmed.</figcaption></figure></section>
+<section class="seen-tv" data-pose="none">
+  <div><h2>Four of us, one idea</h2><p class="lead">ArtiLink belongs to the whole team: Nusrat, Muhammed, Mithun and Sriram, with our mentor Ubaid Ahmed. We won RoboMed at RoboFest Oman in February 2026.</p></div>
+  <div class="acts"><!-- Once the ArtiLink site is online, add: <a class="btn" href="ITS ADDRESS">Visit the ArtiLink site</a> --><a class="btn" href="https://www.youtube.com/watch?v=daBiliDXtE8">Watch the demo</a><a class="link" href="https://www.instagram.com/team_artilink/">@team_artilink</a></div>
 </section>
-<section class="chapter" data-pose="artilink" data-drag>
-  <div>
-    <h2>One system, four parts</h2>
-    <div class="views" role="group" aria-label="Look around the system">
-      <button data-view="all" aria-pressed="true" data-text="Drag to turn the robot, or pick a part to look closer.">Whole system</button>
-      <button data-view="bracelet" aria-pressed="false" data-text="The smart bracelet monitors the wearer's health.">Bracelet</button>
-      <button data-view="robot" aria-pressed="false" data-text="The medical companion robot follows the patient.">Companion robot</button>
-      <button data-view="ai" aria-pressed="false" data-text="An AI assistant supports patients and helps caregivers.">AI assistant</button>
-      <button data-view="medicine" aria-pressed="false" data-text="ArtiLink reminds patients about their medicine and delivers it.">Medicine</button>
-    </div>
-    <p class="lead" id="view-text" aria-live="polite">Drag to turn the robot, or pick a part to look closer.</p>
-  </div>
-</section>
-<section class="shot" data-pose="none"><figure><div class="photo reveal"><img data-drift src="../images/artilink.webp" alt="The ArtiLink team kneeling beside their blue and white medical robot, holding up medals." width="1280" height="761" loading="lazy"></div><figcaption>The ArtiLink team and the real robot.</figcaption></figure></section>
 </main>
 <a class="next" href="iris.html"><span>Next</span><b>IRIS</b></a>
 <footer>

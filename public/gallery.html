@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gallery | Nusrat Mohiuddin</title>
+<meta name="claude:search" content="Part of a minimal dark and cyan 3D portfolio site with separate pages. A photo gallery with filter buttons and a full-size view.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Photos of Nusrat Mohiuddin, his projects, teams and interviews.">
+<meta name="theme-color" content="#020a0d">
+<meta property="og:title" content="Gallery | Nusrat Mohiuddin">
+<meta property="og:description" content="Photos of Nusrat Mohiuddin, his projects, teams and interviews.">
+<meta property="og:url" content="https://nusratmdn.netlify.app/gallery">
+<meta property="og:image" content="https://nusratmdn.netlify.app/images/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" aria-hidden="true"><img src="images/mark.webp" alt="" width="512" height="505"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="index.html"><img src="images/mark.webp" alt="" width="44" height="44">Nusrat Mohiuddin</a>
+  <nav id="menu" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="achievements.html">Achievements</a>
+    <a href="gallery.html" aria-current="page">Gallery</a>
+    <a href="learn.html">Learn</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<main id="main">
+<section class="gal-wrap" data-pose="none">
+  <h1>Gallery</h1>
+  <div class="views" role="group" aria-label="Filter photos">
+    <button data-filter="all" aria-pressed="true">All</button><button data-filter="me" aria-pressed="false">Me</button><button data-filter="project" aria-pressed="false">Projects</button><button data-filter="team" aria-pressed="false">Teams</button><button data-filter="tv" aria-pressed="false">TV</button>
+  </div>
+  <ul class="gallery">
+    <li data-tags="me tv"><button><img src="images/studio-shot.webp" width="952" height="820" alt="Nusrat Mohiuddin in a dark blazer in a TV studio."><span>In the studio, 2026</span></button></li>
+    <li data-tags="project"><button><img src="images/iris.webp" width="1494" height="819" alt="The IRIS logo, with a glowing blue eye."><span>IRIS</span></button></li>
+    <li data-tags="project"><button><img src="images/planet-b.webp" width="400" height="400" alt="A badge with the Earth and the words There is no Planet B."><span>There's No Planet B</span></button></li>
+    <li data-tags="me"><button><img src="images/portrait.webp" width="728" height="884" alt="Portrait of Nusrat Mohiuddin in a striped shirt."><span>Portrait</span></button></li>
+    <li data-tags="project team"><button><img src="images/artilink.webp" width="1280" height="761" alt="Team ArtiLink with their mentor, robot and medals."><span>Team ArtiLink with the robot</span></button></li>
+    <li data-tags="me tv"><button><img src="images/interview.webp" width="1160" height="560" alt="A still from the Munsif TV interview."><span>Young Icon, Munsif TV</span></button></li>
+    <li data-tags="project team"><button><img src="images/future-farm.webp" width="1050" height="690" alt="The Future Farm model with a red barn."><span>Future Farm, STAI 2026</span></button></li>
+    <li data-tags="project"><button><img src="images/neurosched-code.webp" width="1020" height="425" alt="The NeuroSched readme in a code editor."><span>NeuroSched, in the editor</span></button></li>
+  </ul>
+  <dialog id="box" aria-label="Full-size photo"><img src="images/icon.png" alt=""><p></p></dialog>
+</section>
+</main>
+<a class="next" href="learn.html"><span>Next</span><b>Learn</b></a>
+<footer>
+  <span>© 2026 Nusrat Mohiuddin</span>
+  <div><a href="https://www.instagram.com/nusrat_mdn/" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@nusratmdn" rel="me noopener">YouTube</a></div>
+</footer>
+<script src="js/three.bundle.js"></script>
+<script src="js/shapes.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

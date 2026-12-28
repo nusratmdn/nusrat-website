@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NeuroSched | Nusrat Mohiuddin</title>
+<meta name="claude:search" content="Part of a minimal dark and cyan 3D portfolio site with separate pages. A project page with a large particle centrepiece and a short overview.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A Python study planner that uses spaced repetition to schedule what to review and when.">
+<meta name="theme-color" content="#020a0d">
+<meta property="og:title" content="NeuroSched | Nusrat Mohiuddin">
+<meta property="og:description" content="A Python study planner that uses spaced repetition to schedule what to review and when.">
+<meta property="og:url" content="https://nusratmdn.netlify.app/projects/neurosched">
+<meta property="og:image" content="https://nusratmdn.netlify.app/images/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../images/icon.png">
+<link rel="stylesheet" href="../css/style.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="loader" aria-hidden="true"><img src="../images/mark.webp" alt="" width="512" height="505"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header>
+  <a class="brand" href="../index.html"><img src="../images/mark.webp" alt="" width="44" height="44">Nusrat Mohiuddin</a>
+  <nav id="menu" aria-label="Main">
+    <a href="../index.html">Home</a>
+    <a href="../about.html">About</a>
+    <a href="../projects.html" aria-current="page">Projects</a>
+    <a href="../achievements.html">Achievements</a>
+    <a href="../gallery.html">Gallery</a>
+    <a href="../learn.html">Learn</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+  <button id="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<main id="main">
+<section class="p-hero" data-pose="brainBig" data-drag>
+  <h1 class="p-title"><b style="font-size:13.6vw;font-stretch:100%">NeuroSched</b></h1>
+  <div class="hero-foot"><p class="lead">Smart scheduling for smarter memory.</p><p class="cue">Scroll to explore</p></div>
+</section>
+<section class="chapter" data-pose="brain" data-drag>
+  <div>
+    <h2>About the project</h2>
+    <p class="lead">NeuroSched is a spaced-repetition study planner written in Python. It uses the SM-2 method: you rate how well you remembered something, and it works out when you should see it again. I built it as my final project for Harvard's CS50P.</p>
+    <ul class="areas"><li>Day-by-day study plans</li><li>Mixes topics and limits daily load</li><li>Study statistics</li><li>PDF plans to share</li></ul>
+    <p class="status">Completed, December 2025</p>
+    <a class="btn" href="https://www.youtube.com/watch?v=ESMm76prycc">Watch the demo</a>
+  </div>
+</section>
+<section class="shot" data-pose="none"><figure><div class="photo reveal"><img data-drift src="../images/neurosched-code.webp" alt="The NeuroSched readme open in a code editor, listing its functions and design choices." width="1020" height="425" loading="lazy"></div><figcaption>The project in the editor.</figcaption></figure></section>
+</main>
+<a class="next" href="theres-no-planet-b.html"><span>Next</span><b>There's No Planet B</b></a>
+<footer>
+  <span>© 2026 Nusrat Mohiuddin</span>
+  <div><a href="https://www.instagram.com/nusrat_mdn/" rel="me noopener">Instagram</a><a href="https://www.youtube.com/@nusratmdn" rel="me noopener">YouTube</a></div>
+</footer>
+<script src="../js/three.bundle.js"></script>
+<script src="../js/shapes.js"></script>
+<script src="../js/scene.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>
